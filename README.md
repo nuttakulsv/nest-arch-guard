@@ -3,7 +3,6 @@
 English | [ภาษาไทย](README.th.md)
 
 [![CI](https://github.com/nuttakulsv/nest-arch-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/nest-arch-guard/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/nest-arch-guard.svg)](https://www.npmjs.com/package/nest-arch-guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 
@@ -12,9 +11,9 @@ Architecture tests for NestJS that read your `@Module()` metadata, not just your
 ![nest-arch-guard reporting violations in the example project](docs/images/check.png)
 
 ```bash
-npx nest-arch-guard          # module cycles and public APIs, no config needed
-npx nest-arch-guard init     # write arch.config.ts from the structure you have today
-npx nest-arch-guard diagram  # module diagram into docs/architecture.md
+npx github:nuttakulsv/nest-arch-guard          # module cycles and public APIs, no config needed
+npx github:nuttakulsv/nest-arch-guard init     # write arch.config.ts from the structure you have today
+npx github:nuttakulsv/nest-arch-guard diagram  # module diagram into docs/architecture.md
 ```
 
 ## What it looks like
@@ -54,7 +53,7 @@ Tools that check imports by folder help, but they don't know what a Nest module 
 This is [nestjs-starter-production](https://github.com/nuttakulsv/nestjs-starter-production), a small, tidy codebase. With no config at all:
 
 ```console
-$ npx nest-arch-guard
+$ npx github:nuttakulsv/nest-arch-guard
 No arch.config found, checking cycles and module public APIs only. Run `nest-arch-guard init` for more.
 
 nest-arch-guard  26 files, 6 Nest modules, 421 ms
@@ -75,18 +74,18 @@ onlyThroughPublicApi
 All four are real decisions somebody made. The app module reaches into the auth controller to scope a rate limit, and services import the Drizzle schema straight from the database folder. You might keep them, move the schema behind `database/index.ts`, or allow it in the config. The point is that it is now a decision and not an accident. Adopting the tool doesn't mean fixing them first:
 
 ```console
-$ npx nest-arch-guard init
+$ npx github:nuttakulsv/nest-arch-guard init
 Created arch.config.ts with 7 boundaries from 6 Nest modules.
 
 4 existing violations. To adopt the rules without fixing them all today:
-  npx nest-arch-guard --update-baseline
+  npx github:nuttakulsv/nest-arch-guard --update-baseline
 
-Then tighten the rules in the config and add `npx nest-arch-guard` to CI.
+Then tighten the rules in the config and add `npx github:nuttakulsv/nest-arch-guard` to CI.
 
-$ npx nest-arch-guard --update-baseline
+$ npx github:nuttakulsv/nest-arch-guard --update-baseline
 Wrote 4 violations to arch-baseline.json
 
-$ npx nest-arch-guard
+$ npx github:nuttakulsv/nest-arch-guard
 nest-arch-guard  26 files, 6 Nest modules, 342 ms
 
 0 errors, 0 warnings, 4 baselined
@@ -97,7 +96,7 @@ From here on, CI only fails on new violations. On [brocoders/nestjs-boilerplate]
 ## Install
 
 ```bash
-npm install --save-dev nest-arch-guard
+npm install --save-dev github:nuttakulsv/nest-arch-guard
 ```
 
 Node.js 20 or newer. The package brings its own TypeScript 6 compiler for parsing, so it works whatever TypeScript version your project uses. Your `tsconfig.json` is read for `paths`, `baseUrl` and module resolution, so `@app/*` aliases and ESM `.js` suffixes resolve correctly.
@@ -169,7 +168,7 @@ A module whose folder contains other modules and sits under no module (usually `
 
 ## Adopting it in an existing codebase
 
-- `npx nest-arch-guard --update-baseline` records every current violation in `arch-baseline.json`. Commit it. Later runs only fail on violations that aren't in the file, and tell you when baselined ones have been fixed so you can shrink it.
+- `npx github:nuttakulsv/nest-arch-guard --update-baseline` records every current violation in `arch-baseline.json`. Commit it. Later runs only fail on violations that aren't in the file, and tell you when baselined ones have been fixed so you can shrink it.
 - `--no-baseline` shows everything, for a cleanup session.
 - For a single line you have decided to keep, put a comment above it:
 
@@ -195,8 +194,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx nest-arch-guard
-      - run: npx nest-arch-guard diagram --check
+      - run: npx github:nuttakulsv/nest-arch-guard
+      - run: npx github:nuttakulsv/nest-arch-guard diagram --check
 ```
 
 Inside GitHub Actions the report also prints workflow annotations, so violations show up on the changed lines of the pull request. `--format github` prints only the annotations, `--format json` gives a machine-readable report. Exit codes: `0` clean, `1` violations with severity `error`, `2` bad usage or config.

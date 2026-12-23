@@ -3,7 +3,6 @@
 [English](README.md) | ภาษาไทย
 
 [![CI](https://github.com/nuttakulsv/nest-arch-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/nest-arch-guard/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/nest-arch-guard.svg)](https://www.npmjs.com/package/nest-arch-guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 
@@ -12,9 +11,9 @@
 ![ผลการตรวจโปรเจกต์ตัวอย่าง](docs/images/check.png)
 
 ```bash
-npx nest-arch-guard          # ตรวจ module ที่วนกันและ public API ของแต่ละ module ไม่ต้องมี config
-npx nest-arch-guard init     # เขียน arch.config.ts จากโครงสร้างที่มีอยู่ตอนนี้
-npx nest-arch-guard diagram  # วาด diagram ของ module ลง docs/architecture.md
+npx github:nuttakulsv/nest-arch-guard          # ตรวจ module ที่วนกันและ public API ของแต่ละ module ไม่ต้องมี config
+npx github:nuttakulsv/nest-arch-guard init     # เขียน arch.config.ts จากโครงสร้างที่มีอยู่ตอนนี้
+npx github:nuttakulsv/nest-arch-guard diagram  # วาด diagram ของ module ลง docs/architecture.md
 ```
 
 ## หน้าตาเป็นยังไง
@@ -54,7 +53,7 @@ noCycles
 นี่คือ [nestjs-starter-production](https://github.com/nuttakulsv/nestjs-starter-production) ซึ่งเป็นโปรเจกต์เล็กและค่อนข้างเรียบร้อย รันแบบไม่มี config เลย
 
 ```console
-$ npx nest-arch-guard
+$ npx github:nuttakulsv/nest-arch-guard
 No arch.config found, checking cycles and module public APIs only. Run `nest-arch-guard init` for more.
 
 nest-arch-guard  26 files, 6 Nest modules, 421 ms
@@ -75,18 +74,18 @@ onlyThroughPublicApi
 ทั้งสี่ข้อเป็นการตัดสินใจที่มีคนเลือกไว้จริง ๆ app module ล้วงเข้าไปใช้ auth controller เพื่อกำหนด rate limit ส่วน service ก็ import schema ของ Drizzle ตรงจากโฟลเดอร์ database จะเก็บไว้แบบนี้ต่อ, ย้าย schema ไปไว้หลัง `database/index.ts` หรือเขียนอนุญาตไว้ใน config ก็ได้ ประเด็นคือตอนนี้มันกลายเป็นเรื่องที่ตั้งใจเลือก ไม่ใช่เรื่องบังเอิญ และไม่ต้องแก้ให้หมดก่อนถึงจะเริ่มใช้ได้
 
 ```console
-$ npx nest-arch-guard init
+$ npx github:nuttakulsv/nest-arch-guard init
 Created arch.config.ts with 7 boundaries from 6 Nest modules.
 
 4 existing violations. To adopt the rules without fixing them all today:
-  npx nest-arch-guard --update-baseline
+  npx github:nuttakulsv/nest-arch-guard --update-baseline
 
-Then tighten the rules in the config and add `npx nest-arch-guard` to CI.
+Then tighten the rules in the config and add `npx github:nuttakulsv/nest-arch-guard` to CI.
 
-$ npx nest-arch-guard --update-baseline
+$ npx github:nuttakulsv/nest-arch-guard --update-baseline
 Wrote 4 violations to arch-baseline.json
 
-$ npx nest-arch-guard
+$ npx github:nuttakulsv/nest-arch-guard
 nest-arch-guard  26 files, 6 Nest modules, 342 ms
 
 0 errors, 0 warnings, 4 baselined
@@ -97,7 +96,7 @@ nest-arch-guard  26 files, 6 Nest modules, 342 ms
 ## ติดตั้ง
 
 ```bash
-npm install --save-dev nest-arch-guard
+npm install --save-dev github:nuttakulsv/nest-arch-guard
 ```
 
 ต้องใช้ Node.js 20 ขึ้นไป ตัวแพ็กเกจมี TypeScript 6 มาในตัวสำหรับ parse โค้ด โปรเจกต์จะใช้ TypeScript เวอร์ชันไหนก็ได้ และจะอ่าน `tsconfig.json` เพื่อเอา `paths`, `baseUrl` และวิธี resolve module มาใช้ alias อย่าง `@app/*` หรือ import แบบ ESM ที่ลงท้าย `.js` จึง resolve ได้ถูกต้อง
@@ -169,7 +168,7 @@ module ที่โฟลเดอร์มี module อื่นอยู่�
 
 ## เริ่มใช้กับโปรเจกต์ที่มีอยู่แล้ว
 
-- `npx nest-arch-guard --update-baseline` จะเก็บจุดผิดทั้งหมดที่มีตอนนี้ลง `arch-baseline.json` ให้ commit ไฟล์นี้ไว้ รอบต่อไปจะ fail เฉพาะจุดผิดที่ไม่อยู่ในไฟล์ และจะบอกเมื่อมีจุดในไฟล์ที่ถูกแก้ไปแล้ว จะได้ลบออกจาก baseline
+- `npx github:nuttakulsv/nest-arch-guard --update-baseline` จะเก็บจุดผิดทั้งหมดที่มีตอนนี้ลง `arch-baseline.json` ให้ commit ไฟล์นี้ไว้ รอบต่อไปจะ fail เฉพาะจุดผิดที่ไม่อยู่ในไฟล์ และจะบอกเมื่อมีจุดในไฟล์ที่ถูกแก้ไปแล้ว จะได้ลบออกจาก baseline
 - `--no-baseline` แสดงทุกจุด เหมาะกับตอนนั่งเคลียร์
 - ถ้ามีบรรทัดไหนตัดสินใจแล้วว่าจะเก็บไว้ ให้ใส่ comment ไว้บรรทัดก่อนหน้า
 
@@ -195,8 +194,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx nest-arch-guard
-      - run: npx nest-arch-guard diagram --check
+      - run: npx github:nuttakulsv/nest-arch-guard
+      - run: npx github:nuttakulsv/nest-arch-guard diagram --check
 ```
 
 ถ้ารันใน GitHub Actions รายงานจะพิมพ์ workflow annotation ด้วย จุดผิดจึงไปขึ้นตรงบรรทัดที่แก้ใน pull request เลย `--format github` พิมพ์แค่ annotation ส่วน `--format json` ได้รายงานแบบที่เครื่องอ่านได้ exit code: `0` ไม่มีปัญหา, `1` มีจุดผิดที่เป็น `error`, `2` ใช้คำสั่งผิดหรือ config ผิด
